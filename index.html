@@ -268,5 +268,19 @@ footer .fb img{width:22px;height:22px;border-radius:6px}
   </div>
 </footer>
 
+<script>
+// Scroll to sections without putting #features etc. into the URL,
+// so a copied link always opens at the top of the page.
+document.addEventListener('click', function (e) {
+  var a = e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var el = document.querySelector(a.getAttribute('href'));
+  if (!el) return;
+  e.preventDefault();
+  el.scrollIntoView({ behavior: 'smooth' });
+});
+// If the page was opened with an old #section link, clean it up.
+if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+</script>
 </body>
 </html>
