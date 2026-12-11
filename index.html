@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hiddenly</title>
+<meta name="claude:search" content="Landing website for Hiddenly, a private messaging app. Shows the app's phone screen, its features such as hidden phone numbers, voice and video calls, voice notes and dark mode, and a download section. Dark forest-green hero with a chat mockup, like a WhatsApp or Signal product page.">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* layout idea: committed forest-dark hero, calm paper-light body, one green accent */
+  --green:#138A45;
+  --green-bright:#2FB36B;
+  --ink:#0F1222;
+  --body:#1F2433;
+  --sub:#6B7280;
+  --paper:#FAFAFC;
+  --card:#FFFFFF;
+  --line:#ECEEF1;
+  --mint:#E4F5EA;
+  --forest:#021A13;
+  --display:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ink:#EFF4F1; --body:#D6DED9; --sub:#8C9A92;
+    --paper:#0B1511; --card:#112019; --line:#1C2822; --mint:#123524;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --ink:#EFF4F1; --body:#D6DED9; --sub:#8C9A92;
+  --paper:#0B1511; --card:#112019; --line:#1C2822; --mint:#123524;
+  color-scheme:dark;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:auto}
+body{
+  font-family:var(--display);
+  background:var(--paper);
+  color:var(--body);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3{color:var(--ink);text-wrap:balance;line-height:1.15}
+a{color:var(--green-bright)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+
+/* ---------- hero: always forest-dark ---------- */
+.hero{
+  background:
+    radial-gradient(900px 500px at 75% -10%, rgba(47,179,107,.22), transparent 60%),
+    radial-gradient(700px 400px at 10% 110%, rgba(19,138,69,.18), transparent 60%),
+    var(--forest);
+  color:#D6DED9;
+  overflow:hidden;
+}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:#EFF4F1;text-decoration:none}
+.brand img{width:34px;height:34px;border-radius:9px}
+.nav a.link{color:#9FB5AA;text-decoration:none;font-weight:600;font-size:15px;margin-left:26px}
+.nav a.link:hover{color:#fff}
+.hero-grid{display:flex;flex-wrap:wrap;align-items:center;gap:48px;padding:56px 0 72px}
+.hero-copy{flex:1 1 420px;min-width:0}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(47,179,107,.14);border:1px solid rgba(47,179,107,.35);color:#7FD6A6;font-size:13px;font-weight:700;padding:6px 14px;border-radius:999px;letter-spacing:.02em}
+.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:#2FB36B}
+.hero h1{font-size:clamp(38px,6vw,60px);font-weight:800;color:#F4FAF6;margin:22px 0 18px;letter-spacing:-.02em}
+.hero h1 .accent{color:#2FB36B}
+.hero p.lede{font-size:18px;color:#A9BDB2;max-width:34em}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:16px;padding:14px 26px;border-radius:14px;text-decoration:none;border:0;cursor:pointer}
+.btn-primary{background:#138A45;color:#fff;box-shadow:0 8px 30px rgba(19,138,69,.4)}
+.btn-primary:hover{background:#1A9D51}
+.btn-ghost{background:transparent;color:#C9D8CF;border:1.5px solid #2A4136}
+.btn-ghost:hover{border-color:#2FB36B;color:#fff}
+.hero-note{margin-top:14px;font-size:13px;color:#6E8578}
+
+/* ---------- phone mockup ---------- */
+.phone-col{flex:0 1 340px;margin:0 auto}
+.phone{
+  width:300px;margin:0 auto;background:#0B1511;border-radius:42px;
+  border:6px solid #16271F;box-shadow:0 30px 80px rgba(0,0,0,.55), 0 0 0 1px rgba(47,179,107,.15);
+  overflow:hidden;transform:rotate(-2deg);
+}
+.phone .screen{background:#0E1B14;padding:18px 14px 16px;font-size:13px}
+.p-head{display:flex;align-items:center;gap:10px;padding:4px 4px 14px;border-bottom:1px solid #1C2822}
+.p-head .av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#2FB36B,#138A45);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px}
+.p-head .nm{font-weight:700;color:#EFF4F1;font-size:14px}
+.p-head .st{font-size:11px;color:#7FD6A6}
+.p-head .ic{margin-left:auto;color:#7FD6A6;font-size:15px;letter-spacing:6px}
+.msgs{display:flex;flex-direction:column;gap:8px;padding:14px 2px 6px}
+.bub{max-width:78%;padding:9px 13px;border-radius:16px;line-height:1.45}
+.them{align-self:flex-start;background:#17251D;color:#D6DED9;border-bottom-left-radius:5px}
+.mine{align-self:flex-end;background:#1E5E3B;color:#EAF7EF;border-bottom-right-radius:5px}
+.meta{font-size:10px;opacity:.7;margin-top:3px;text-align:right}
+.ticks{color:#7FD6A6}
+.voice{display:flex;align-items:center;gap:8px}
+.voice .play{width:24px;height:24px;border-radius:50%;background:#2FB36B;color:#06130C;display:flex;align-items:center;justify-content:center;font-size:10px}
+.wave{display:flex;align-items:center;gap:2px}
+.wave i{display:block;width:3px;border-radius:2px;background:#7FD6A6}
+.p-input{display:flex;align-items:center;gap:8px;margin-top:12px;background:#17251D;border-radius:999px;padding:9px 14px;color:#6E8578;font-size:12px}
+.p-input .mic{margin-left:auto;color:#2FB36B}
+
+/* ---------- sections ---------- */
+section.page{padding:84px 0}
+.kicker{color:var(--green-bright);font-weight:800;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+section.page h2{font-size:clamp(28px,4vw,40px);font-weight:800;margin:10px 0 14px;letter-spacing:-.01em}
+.section-lede{font-size:17px;color:var(--sub);max-width:38em}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:44px}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 24px}
+.feat .ico{width:44px;height:44px;border-radius:12px;background:var(--mint);display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:16px}
+.feat h3{font-size:17px;font-weight:700;margin-bottom:6px}
+.feat p{font-size:14.5px;color:var(--sub)}
+
+/* privacy band */
+.privacy{background:var(--forest);color:#A9BDB2}
+.privacy .inner{display:flex;flex-wrap:wrap;gap:40px;align-items:center;padding:72px 0}
+.privacy .txt{flex:1 1 380px}
+.privacy h2{color:#F4FAF6}
+.privacy ul{list-style:none;margin-top:22px;display:flex;flex-direction:column;gap:14px}
+.privacy li{display:flex;gap:12px;align-items:flex-start;font-size:15.5px}
+.privacy li .chk{color:#2FB36B;font-weight:800;flex:0 0 auto}
+.mask-demo{flex:0 1 320px;margin:0 auto;background:#0E1B14;border:1px solid #1C2822;border-radius:20px;padding:26px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.mask-demo .av2{width:64px;height:64px;border-radius:50%;margin:0 auto 12px;background:linear-gradient(135deg,#8B5CF6,#5B3FD1);display:flex;align-items:center;justify-content:center;color:#fff;font-size:24px;font-weight:700}
+.mask-demo .who{color:#EFF4F1;font-weight:700;font-size:17px}
+.mask-demo .lbl{font-size:11px;color:#6E8578;margin-top:16px;letter-spacing:.06em;text-transform:uppercase}
+.mask-demo .num{font-size:20px;color:#7FD6A6;font-weight:700;letter-spacing:2px;font-variant-numeric:tabular-nums}
+.mask-demo .cap{font-size:12px;color:#6E8578;margin-top:14px}
+
+/* download */
+.dl-card{background:linear-gradient(135deg,#138A45,#0C6A33);border-radius:24px;padding:56px 32px;text-align:center;color:#EAF7EF;box-shadow:0 20px 60px rgba(19,138,69,.3)}
+.dl-card h2{color:#fff}
+.dl-card p{color:#CBEBD8;max-width:36em;margin:10px auto 0}
+.dl-card .cta-row{justify-content:center}
+.dl-card .btn-primary{background:#fff;color:#0C6A33;box-shadow:none}
+.dl-card .btn-primary:hover{background:#EAF7EF}
+.dl-card .soon{font-size:13px;color:#A8D9BD;margin-top:16px}
+
+footer{border-top:1px solid var(--line);padding:30px 0;font-size:14px;color:var(--sub)}
+footer .row{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
+footer .fb{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--ink)}
+footer .fb img{width:22px;height:22px;border-radius:6px}
+
+@media (max-width:640px){
+  .nav a.link{margin-left:16px}
+  .phone{transform:none}
+  section.page{padding:60px 0}
+}
+@media (prefers-reduced-motion: no-preference){
+  .hero-copy,.phone-col{animation:rise .7s ease both}
+  .phone-col{animation-delay:.12s}
+  @keyframes rise{from{opacity:.001;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .phone-col.phone-col{animation-name:rise2}
+  @keyframes rise2{from{opacity:.001;transform:translateY(14px)}to{opacity:1;transform:none}}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="#top"><img src="logo.png" alt="Hiddenly logo">Hiddenly</a>
+      <div>
+        <a class="link" href="#features">Features</a>
+        <a class="link" href="#privacy">Privacy</a>
+        <a class="link" href="#download">Download</a>
+      </div>
+    </nav>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="dot"></span>Private messaging, done simply</span>
+        <h1>Stay closer.<br>Stay <span class="accent">hidden</span>.</h1>
+        <p class="lede">Hiddenly is a fast, friendly chat app for the people who matter — messages, voice notes, and crystal-clear voice &amp; video calls — built so your personal details stay personal.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.johnworkspace.hiddenly">Get Hiddenly</a>
+          <a class="btn btn-ghost" href="#features">See what's inside</a>
+        </div>
+        <p class="hero-note">Free on Android · opens in about a second</p>
+      </div>
+      <div class="phone-col">
+        <div class="phone"><div class="screen">
+          <div class="p-head">
+            <div class="av">M</div>
+            <div><div class="nm">Maya</div><div class="st">online</div></div>
+            <div class="ic">📞 🎥</div>
+          </div>
+          <div class="msgs">
+            <div class="bub them">Did you reach home? The rain was crazy today ⛈️</div>
+            <div class="bub mine">Just got in! Making tea, call you in 10?
+              <div class="meta">7:42 PM <span class="ticks">✓✓</span></div>
+            </div>
+            <div class="bub them voice">
+              <span class="play">▶</span>
+              <span class="wave"><i style="height:6px"></i><i style="height:12px"></i><i style="height:9px"></i><i style="height:15px"></i><i style="height:7px"></i><i style="height:13px"></i><i style="height:10px"></i><i style="height:5px"></i><i style="height:11px"></i><i style="height:8px"></i></span>
+              <span style="font-size:11px;opacity:.75">0:09</span>
+            </div>
+            <div class="bub mine">😂😂 okay okay, tea first then
+              <div class="meta">7:43 PM <span class="ticks">✓✓</span></div>
+            </div>
+          </div>
+          <div class="p-input">Message <span class="mic">🎙️</span></div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="page" id="features">
+  <div class="wrap">
+    <span class="kicker">Features</span>
+    <h2>Everything a chat needs. Nothing watching over your shoulder.</h2>
+    <p class="section-lede">Hiddenly keeps the everyday things effortless — and treats your privacy as a feature, not a setting buried five menus deep.</p>
+    <div class="features">
+      <div class="feat"><div class="ico">🙈</div><h3>Hidden phone numbers</h3><p>Profiles show only the last three digits of a number by default. Your number is yours — not something every contact's contact gets to copy.</p></div>
+      <div class="feat"><div class="ico">📞</div><h3>Voice &amp; video calls</h3><p>Encrypted one-to-one and group calls with picture-in-picture, so the call floats with you while you use other apps.</p></div>
+      <div class="feat"><div class="ico">🎙️</div><h3>Real voice notes</h3><p>Hold, speak, send. Play back at 1×, 1.5× or 2× and scrub the waveform — for the stories that are too long to type.</p></div>
+      <div class="feat"><div class="ico">⚡</div><h3>Opens instantly</h3><p>Cold start to your chats in about a second. No splash screens standing between you and your people.</p></div>
+      <div class="feat"><div class="ico">🌙</div><h3>Dark mode</h3><p>A deep forest-dark theme that follows your phone, or your choice — easy on the eyes at 2 AM.</p></div>
+      <div class="feat"><div class="ico">💬</div><h3>Chats that feel right</h3><p>Swipe to mark read or delete, unread dividers, read receipts, reactions, and smooth-as-butter animations throughout.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="privacy" id="privacy">
+  <div class="wrap inner">
+    <div class="txt">
+      <span class="kicker">Privacy</span>
+      <h2>Your number stays between you and the people you choose.</h2>
+      <ul>
+        <li><span class="chk">✓</span>Phone numbers are masked on every profile by default — you decide if yours shows.</li>
+        <li><span class="chk">✓</span>Calls and messages travel encrypted over the network.</li>
+        <li><span class="chk">✓</span>Media loads over secure HTTPS connections only.</li>
+        <li><span class="chk">✓</span>No ads, no selling your attention.</li>
+      </ul>
+    </div>
+    <div class="mask-demo">
+      <div class="av2">S</div>
+      <div class="who">Sunita Rai</div>
+      <div class="lbl">Phone</div>
+      <div class="num">••• ••• 204</div>
+      <div class="cap">What a profile shows by default in Hiddenly</div>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="download">
+  <div class="wrap">
+    <div class="dl-card">
+      <h2>Get Hiddenly on your phone</h2>
+      <p>Free for Android. Create an account with your number, add your people, and start talking in minutes.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.johnworkspace.hiddenly">Get it on Google Play</a>
+      </div>
+      <p class="soon">Free on the Google Play Store · iOS on the roadmap</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap row">
+    <span class="fb"><img src="logo.png" alt="">Hiddenly</span>
+    <span>hiddenly.org · © 2026 Hiddenly</span>
+  </div>
+</footer>
+
+</body>
+</html>
