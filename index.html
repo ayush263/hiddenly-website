@@ -145,13 +145,13 @@ footer .fb{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--i
 footer .fb img{width:22px;height:22px;border-radius:6px}
 
 @media (max-width:640px){
-  .nav{flex-wrap:wrap;row-gap:4px}
-  .nav > div{width:100%;display:flex;justify-content:center;gap:22px;margin-top:10px;border-top:1px solid rgba(255,255,255,.08);padding-top:12px}
-  .nav a.link{margin-left:0;font-size:14px}
+  /* One-line nav like iOS Safari renders it: smaller brand + links */
+  .nav{gap:8px}
+  .brand{font-size:17px;gap:7px}
+  .brand img{width:28px;height:28px}
+  .nav > div{display:flex;gap:16px}
+  .nav a.link{margin-left:0;font-size:13.5px;white-space:nowrap}
   .hero-grid{padding:36px 0 56px;gap:36px}
-  .hero-copy{text-align:center}
-  .hero p.lede{margin:0 auto}
-  .cta-row{justify-content:center}
   .btn{padding:13px 22px;font-size:15px}
   .phone{transform:none;width:270px}
   section.page{padding:56px 0}
