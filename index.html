@@ -193,7 +193,7 @@ footer .fb img{width:22px;height:22px;border-radius:6px}
         <h1>Stay closer.<br>Stay <span class="accent">hidden</span>.</h1>
         <p class="lede">Hiddenly is a fast, friendly chat app for the people who matter — messages, voice notes, and crystal-clear voice &amp; video calls — built so your personal details stay personal.</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.johnworkspace.hiddenly">Get Hiddenly</a>
+          <a class="btn btn-primary" id="get-app" href="#download">Get Hiddenly</a>
           <a class="btn btn-ghost" href="#features">See what's inside</a>
         </div>
         <p class="hero-note">Free on Android and iPhone</p>
@@ -298,6 +298,17 @@ document.addEventListener('click', function (e) {
 });
 // If the page was opened with an old #section link, clean it up.
 if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+</script>
+<script>
+(function () {
+  var a = document.getElementById('get-app');
+  var ua = navigator.userAgent;
+  if (/iPhone|iPad|iPod/i.test(ua)) {
+    a.href = 'https://apps.apple.com/app/id6846156646';
+  } else if (/Android/i.test(ua)) {
+    a.href = 'https://play.google.com/store/apps/details?id=com.johnworkspace.hiddenly';
+  } // anything else keeps #download and scrolls to the store buttons
+})();
 </script>
 </body>
 </html>
